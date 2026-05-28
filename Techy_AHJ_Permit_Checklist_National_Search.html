@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techy | AHJ Permit Checklist & National Search Method</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --teal: #0098C9;
+    --teal-dark: #006E94;
+    --teal-light: #E2F6FF;
+    --teal-mid: #00B8F0;
+    --navy: #1A2B3C;
+    --yellow: #FEEC30;
+    --yellow-soft: #FFF9CC;
+    --white: #FFFFFF;
+    --off-white: #F5F8FA;
+    --grey-1: #E8EEF2;
+    --grey-2: #C5D2DB;
+    --grey-3: #8FA4B2;
+    --grey-4: #4A6070;
+    --text: #1A2B3C;
+    --green: #22C55E;
+    --orange: #F97316;
+    --red: #EF4444;
+    --purple: #8B5CF6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--teal);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo-block { display: flex; align-items: center; gap: 16px; }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--teal);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 20px; color: white;
+  }
+  .logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; color: white; line-height: 1.2; }
+  .logo-sub { font-size: 11px; font-weight: 400; color: var(--grey-3); letter-spacing: 1px; text-transform: uppercase; }
+  .header-badge {
+    background: var(--teal);
+    color: white; border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d1f2e 60%, #003d56 100%);
+    padding: 64px 48px 48px;
+    border-bottom: 1px solid rgba(0,152,201,0.3);
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    color: var(--teal-mid);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px; font-weight: 800;
+    color: white; line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 720px;
+  }
+  .hero-title span { color: var(--teal-mid); }
+  .hero-desc {
+    font-size: 15px; color: var(--grey-3);
+    max-width: 680px; line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: rgba(0,152,201,0.15);
+    border: 1px solid rgba(0,152,201,0.3);
+    border-radius: 8px; padding: 12px 20px;
+    display: flex; flex-direction: column;
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--teal-mid); }
+  .stat-label { font-size: 11px; color: var(--grey-3); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    background: #0d1f2e;
+    padding: 0 48px;
+    display: flex; gap: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(0,152,201,0.2);
+  }
+  .nav-tab {
+    padding: 16px 20px;
+    font-size: 13px; font-weight: 500;
+    color: var(--grey-3);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-tab:hover { color: white; }
+  .nav-tab.active { color: var(--teal-mid); border-bottom-color: var(--teal-mid); }
+
+  /* ── MAIN CONTENT ── */
+  .main { background: var(--off-white); padding: 40px 48px; min-height: 600px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section-header { margin-bottom: 32px; }
+  .section-tag {
+    display: inline-block;
+    background: var(--teal); color: white;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .section-desc { font-size: 14px; color: var(--grey-4); line-height: 1.6; }
+
+  /* ── STORE CARDS GRID ── */
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .store-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--grey-1);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(26,43,60,0.06);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .store-card:hover { box-shadow: 0 8px 24px rgba(0,152,201,0.15); transform: translateY(-2px); }
+
+  .card-header {
+    background: var(--navy);
+    padding: 18px 20px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px;
+  }
+  .card-header-left {}
+  .store-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--teal-mid);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .store-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: white; line-height: 1.3;
+  }
+  .store-addr { font-size: 11px; color: var(--grey-3); margin-top: 4px; }
+
+  .urgency-badge {
+    font-size: 10px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px;
+    white-space: nowrap; flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+  .urgent { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+  .may { background: rgba(249,115,22,0.2); color: #fdba74; border: 1px solid rgba(249,115,22,0.4); }
+  .aug { background: rgba(34,197,94,0.2); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
+  .premium { background: rgba(139,92,246,0.2); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.4); }
+
+  .card-meta {
+    padding: 14px 20px;
+    background: var(--teal-light);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    border-bottom: 1px solid var(--grey-1);
+  }
+  .meta-item { }
+  .meta-label { font-size: 10px; color: var(--grey-4); text-transform: uppercase; letter-spacing: 0.5px; font-family: 'DM Mono', monospace; }
+  .meta-value { font-size: 12px; font-weight: 600; color: var(--navy); margin-top: 2px; }
+
+  .card-ahj {
+    padding: 14px 20px;
+    background: #f0f9ff;
+    border-bottom: 1px solid var(--grey-1);
+  }
+  .ahj-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--grey-4); margin-bottom: 4px; font-family: 'DM Mono', monospace; }
+  .ahj-name { font-size: 13px; font-weight: 600; color: var(--teal-dark); }
+  .ahj-portal { font-size: 11px; color: var(--grey-4); margin-top: 3px; }
+  .ahj-portal a { color: var(--teal); text-decoration: none; }
+  .ahj-portal a:hover { text-decoration: underline; }
+  .ahj-contact { font-size: 11px; color: var(--grey-4); margin-top: 2px; }
+
+  .checklist-body { padding: 16px 20px 20px; }
+  .checklist-group { margin-bottom: 14px; }
+  .checklist-group-title {
+    font-size: 11px; font-weight: 600;
+    color: var(--teal-dark);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--teal-light);
+  }
+  .checklist-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 5px 0;
+    cursor: pointer;
+  }
+  .checklist-item input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--teal);
+    flex-shrink: 0; margin-top: 1px;
+    cursor: pointer;
+  }
+  .checklist-item label {
+    font-size: 12px; color: var(--text);
+    line-height: 1.5; cursor: pointer;
+  }
+  .checklist-item.checked label { text-decoration: line-through; color: var(--grey-3); }
+
+  .card-note {
+    margin: 0 20px 16px;
+    padding: 10px 12px;
+    background: var(--yellow-soft);
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 6px 6px 0;
+    font-size: 11px; color: var(--grey-4);
+    line-height: 1.5;
+  }
+  .card-note strong { color: var(--navy); }
+
+  /* ── NATIONAL SEARCH SECTION ── */
+  .search-method-hero {
+    background: linear-gradient(135deg, var(--navy), #003d56);
+    border-radius: 12px; padding: 40px;
+    margin-bottom: 32px; color: white;
+  }
+  .search-method-hero h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px; font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .search-method-hero h2 span { color: var(--teal-mid); }
+  .search-method-hero p { color: var(--grey-3); font-size: 14px; line-height: 1.7; max-width: 620px; }
+
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .step-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--grey-1);
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(26,43,60,0.05);
+    position: relative; overflow: hidden;
+  }
+  .step-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--teal);
+  }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px; font-weight: 800;
+    color: var(--teal-light);
+    line-height: 1; margin-bottom: 12px;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .step-desc { font-size: 13px; color: var(--grey-4); line-height: 1.6; margin-bottom: 12px; }
+  .step-code {
+    background: var(--navy);
+    border-radius: 6px; padding: 10px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--teal-mid);
+    line-height: 1.6; white-space: pre-wrap;
+  }
+
+  /* ── QUERY BUILDER ── */
+  .query-builder {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--grey-1);
+    padding: 28px 32px;
+    margin-bottom: 32px;
+  }
+  .qb-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .qb-desc { font-size: 13px; color: var(--grey-4); margin-bottom: 24px; }
+  .qb-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+  .qb-field { flex: 1; min-width: 180px; }
+  .qb-field label {
+    display: block; font-size: 11px; font-weight: 600;
+    color: var(--grey-4); text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+  .qb-field input, .qb-field select {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid var(--grey-2);
+    border-radius: 8px; font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy); background: var(--off-white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .qb-field input:focus, .qb-field select:focus { border-color: var(--teal); background: white; }
+
+  .qb-btn {
+    background: var(--teal); color: white;
+    border: none; border-radius: 8px;
+    padding: 11px 24px; font-size: 13px;
+    font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+  .qb-btn:hover { background: var(--teal-dark); }
+
+  .query-output {
+    margin-top: 20px;
+    background: var(--navy);
+    border-radius: 8px; padding: 20px;
+    display: none;
+  }
+  .query-output.visible { display: block; }
+  .query-label { font-size: 11px; color: var(--grey-3); margin-bottom: 8px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 1px; }
+  .query-string {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; color: var(--yellow);
+    line-height: 1.6; margin-bottom: 16px;
+  }
+  .query-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .q-link {
+    background: rgba(0,152,201,0.2);
+    border: 1px solid rgba(0,152,201,0.4);
+    color: var(--teal-mid);
+    padding: 7px 14px; border-radius: 6px;
+    font-size: 12px; text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .q-link:hover { background: rgba(0,152,201,0.35); }
+
+  /* ── AHJ DIRECTORY ── */
+  .ahj-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .ahj-dir-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid var(--grey-1);
+    padding: 18px 20px;
+  }
+  .ahj-dir-state {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .ahj-dir-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .ahj-dir-link { font-size: 12px; color: var(--teal-dark); margin-bottom: 3px; }
+  .ahj-dir-link a { color: var(--teal); text-decoration: none; }
+  .ahj-dir-link a:hover { text-decoration: underline; }
+  .ahj-dir-phone { font-size: 12px; color: var(--grey-4); }
+  .ahj-dir-permit { font-size: 11px; color: var(--grey-3); margin-top: 4px; font-style: italic; }
+
+  /* ── TIPS SECTION ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .tip-card {
+    background: white; border-radius: 10px;
+    border: 1px solid var(--grey-1); padding: 20px;
+  }
+  .tip-icon { font-size: 24px; margin-bottom: 10px; }
+  .tip-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .tip-text { font-size: 12px; color: var(--grey-4); line-height: 1.6; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap { background: var(--grey-1); border-radius: 4px; height: 6px; margin-top: 12px; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--teal); border-radius: 4px; transition: width 0.3s; }
+
+  .card-progress { padding: 0 20px 16px; }
+  .progress-text { font-size: 11px; color: var(--grey-4); font-family: 'DM Mono', monospace; margin-bottom: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 24px 48px;
+    border-top: 1px solid rgba(0,152,201,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-text { font-size: 12px; color: var(--grey-3); }
+  .footer-note { font-size: 11px; color: var(--grey-4); font-family: 'DM Mono', monospace; }
+
+  /* ── IMPORTANT NOTE BOX ── */
+  .important-note {
+    background: linear-gradient(135deg, #fff9e6, #fffde0);
+    border: 1px solid #f0d060;
+    border-left: 4px solid var(--yellow);
+    border-radius: 8px; padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .important-note strong { color: var(--navy); font-size: 13px; }
+  .important-note p { font-size: 12px; color: var(--grey-4); margin-top: 4px; line-height: 1.6; }
+
+  @media (max-width: 768px) {
+    header, .hero, .main, .nav-tabs, footer { padding-left: 20px; padding-right: 20px; }
+    .hero-title { font-size: 28px; }
+    .store-grid, .step-grid, .ahj-directory-grid, .tips-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-block">
+    <div class="logo-icon">T</div>
+    <div>
+      <div class="logo-text">Techy | Powered by NerdsToGo</div>
+      <div class="logo-sub">AHJ Permit Checklist System</div>
+    </div>
+  </div>
+  <div class="header-badge">LAUNCH TEAM USE ONLY</div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Authority Having Jurisdiction · Permit Requirements</div>
+  <h1 class="hero-title">AHJ Permit Checklist<br><span>& National Search Method</span></h1>
+  <p class="hero-desc">Per-store permit requirements for all 9 active Techy Walmart locations, plus a reusable national search framework your launch team can use to find AHJ checklists for any US store location.</p>
+  <div class="hero-stats">
+    <div class="stat-pill"><div class="stat-num">9</div><div class="stat-label">Store Locations</div></div>
+    <div class="stat-pill"><div class="stat-num">6</div><div class="stat-label">Jurisdictions</div></div>
+    <div class="stat-pill"><div class="stat-num">5</div><div class="stat-label">States Covered</div></div>
+    <div class="stat-pill"><div class="stat-num">∞</div><div class="stat-label">National Search Method</div></div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showSection('stores')">📋 9 Store Checklists</div>
+  <div class="nav-tab" onclick="showSection('search')">🔍 National Search Method</div>
+  <div class="nav-tab" onclick="showSection('directory')">📁 AHJ Directory</div>
+  <div class="nav-tab" onclick="showSection('tips')">💡 Pro Tips</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION 1: STORE CHECKLISTS
+══════════════════════════════════════════════════════════════ -->
+<div class="main">
+<div id="section-stores" class="section active">
+  <div class="section-header">
+    <div class="section-tag">Per-Store AHJ Requirements</div>
+    <h2 class="section-title">9 Active Store Permit Checklists</h2>
+    <p class="section-desc">Each checklist is based on the AHJ governing that Walmart location. These are for commercial tenant improvement / interior alteration permits — not Walmart's Benchmark Group review (which is handled separately by Norma Olvera at NOL@teamofchoice.com).</p>
+  </div>
+
+  <div class="important-note">
+    <strong>⚠️ Critical Reminder</strong>
+    <p>The Benchmark Group / Walmart 4th Wall review handled by Norma Olvera is SEPARATE from the AHJ building permit. You need BOTH. The Benchmark review is for Walmart compliance. The AHJ permit is required by the local government authority. Always verify requirements directly with each jurisdiction before submitting — codes update frequently.</p>
+  </div>
+
+  <div class="store-grid">
+
+    <!-- STORE 1: Burlington NC -->
+    <div class="store-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="store-num">STORE #1287 · ZAHIR ISALI</div>
+          <div class="store-name">Burlington, NC Walmart</div>
+          <div class="store-addr">3141 Garden Road, Burlington, NC 27215</div>
+        </div>
+        <span class="urgency-badge urgent">🔴 APR 1 — URGENT</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Possession</div><div class="meta-value">April 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">Go-Live</div><div class="meta-value">July 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">State Code</div><div class="meta-value">NC State Building Code</div></div>
+        <div class="meta-item"><div class="meta-label">Permit Type</div><div class="meta-value">Commercial Alteration/Upfit</div></div>
+      </div>
+      <div class="card-ahj">
+        <div class="ahj-label">Authority Having Jurisdiction</div>
+        <div class="ahj-name">City of Burlington Inspections Department</div>
+        <div class="ahj-portal">🌐 Portal: <a href="https://ci-burlington-nc.smartgovcommunity.com" target="_blank">BurlingtonSmart (SmartGov)</a></div>
+        <div class="ahj-contact">📞 (336) 222-5110 · 425 S Lexington Ave, Burlington NC</div>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-group">
+          <div class="checklist-group-title">Documents Required for Submittal</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Completed commercial building permit application (BurlingtonSmart portal)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Architectural floor plan drawings (scaled, dimensioned)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Electrical plan (if any electrical work)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plumbing plan (if any plumbing work)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>HVAC/mechanical plan (if any HVAC work)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Scope of work narrative</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Estimated cost of construction</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Contractor Requirements</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>NC State licensed general contractor (required)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Sub-contractors licensed per NC trade laws (electrical, plumbing, HVAC)</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Process Milestones</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Register on BurlingtonSmart portal before applying</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Submit application online via BurlingtonSmart</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Pay plan review fee upon approval</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Schedule and pass rough-in inspections (electrical, plumbing, framing)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Final inspection passed → Certificate of Occupancy issued</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Post permit on job site before work begins</label></div>
+        </div>
+      </div>
+      <div class="card-note"><strong>Note:</strong> Burlington uses NC Building Code + Burlington UDO. Contact Planning Dept at (336) 222-5110 to confirm if UDO review is needed for tenant upfit scope.</div>
+      <div class="card-progress">
+        <div class="progress-text">Checklist Progress: <span class="prog-count">0</span> / 14 items</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- STORE 2: Winston Salem NC -->
+    <div class="store-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="store-num">STORE #1849 · ZAHIR ISALI</div>
+          <div class="store-name">Winston Salem, NC Walmart #2</div>
+          <div class="store-addr">320 E Hanes Mill Rd, Winston Salem, NC 27105</div>
+        </div>
+        <span class="urgency-badge urgent">🔴 APR 1 — URGENT</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Possession</div><div class="meta-value">April 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">Go-Live</div><div class="meta-value">July 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">State Code</div><div class="meta-value">NC State Building Code</div></div>
+        <div class="meta-item"><div class="meta-label">Permit Type</div><div class="meta-value">Upfit / Alteration</div></div>
+      </div>
+      <div class="card-ahj">
+        <div class="ahj-label">Authority Having Jurisdiction</div>
+        <div class="ahj-name">City of Winston-Salem Inspections Division (GeoCivix)</div>
+        <div class="ahj-portal">🌐 Portal: <a href="https://winston-salem.geocivix.com" target="_blank">GeoCivix Plan Review Portal</a></div>
+        <div class="ahj-contact">📞 336-727-8000 (City Link) · Walk-in: Mon/Wed/Fri 9AM–2PM · 100 E First St</div>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-group">
+          <div class="checklist-group-title">Documents Required for Submittal</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Commercial permit application (GeoCivix — classify as "Upfit or Alteration")</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Architectural drawings (floor plan, elevations, details)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Electrical plans (if applicable)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Fire protection plans (submit separately to WS Fire Dept online portal)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plumbing / mechanical plans (if applicable)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Low-voltage / access control permit attached (if applicable)</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Contractor Requirements</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Contractor must be registered in Winston-Salem + have a WS Contractor ID#</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>GC can be listed as TBD at submittal — must be confirmed before permit issuance</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>All plans routed to multiple city/county departments automatically</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Process Milestones</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Optional: Request $250 Commercial Building Evaluation pre-permit (recommended)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Submit all plans via GeoCivix portal</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Resubmittals reviewed within 5 business days</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Electrical low-voltage + fire inspections complete BEFORE final building inspection</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Certificate of Occupancy (CO) issued after all inspections pass</label></div>
+        </div>
+      </div>
+      <div class="card-note"><strong>⚠️ Email Typo Alert:</strong> Nicole's New Store Alert email body said "Cordova TN Walmart" — address (320 E Hanes Mill Rd) is correct. This is Winston Salem #2.</div>
+      <div class="card-progress">
+        <div class="progress-text">Checklist Progress: <span class="prog-count">0</span> / 14 items</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- STORE 3: Raleigh NC -->
+    <div class="store-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="store-num">STORE #5118 · ZAHIR ISALI</div>
+          <div class="store-name">Raleigh, NC Walmart #2</div>
+          <div class="store-addr">10050 Glenwood Avenue, Raleigh, NC 27617</div>
+        </div>
+        <span class="urgency-badge urgent">🔴 APR 1 — URGENT</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Possession</div><div class="meta-value">April 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">Go-Live</div><div class="meta-value">July 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">State Code</div><div class="meta-value">NC State Building Code + UDO</div></div>
+        <div class="meta-item"><div class="meta-label">Permit Type</div><div class="meta-value">Commercial Alteration / Interior Completion</div></div>
+      </div>
+      <div class="card-ahj">
+        <div class="ahj-label">Authority Having Jurisdiction</div>
+        <div class="ahj-name">City of Raleigh Planning & Development</div>
+        <div class="ahj-portal">🌐 Portal: <a href="https://raleighnc.gov/permits-non-residential" target="_blank">Permit & Development Portal (raleighnc.gov)</a></div>
+        <div class="ahj-contact">📞 919-996-2500 · ✉️ commercialbuilding@raleighnc.gov · One Exchange Plaza, Suite 400</div>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-group">
+          <div class="checklist-group-title">Documents Required for Submittal (All PDFs)</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Non-Residential Permit Application (1 PDF file)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Commercial drawings — full set (1 PDF file)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Proposed suite layout (multi-tenant building — Walmart qualifies)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Building Code Summary Sheet (required supplemental form)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>All other supporting docs (calcs, truss drawings) in 1 combined PDF</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plan Review Fee — paid prior to project review (via Permit Portal)</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Contractor Requirements</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>NC State licensed GC and sub-contractors required</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Contractor info must be complete before permit issuance (plans held up to 6 months)</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Process Milestones</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Register in Permit & Development Portal before applying</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Submit all docs via portal (only PDF accepted)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Confirm if Pony Express pilot applies (faster review for smaller interior alterations)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Review comments visible via registered account — respond promptly</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Final inspection + CO issued</label></div>
+        </div>
+      </div>
+      <div class="card-note"><strong>Raleigh Tip:</strong> Raleigh has a "Pony Express" pilot for smaller commercial interior alterations — ask if Techy's scope qualifies for expedited review when you submit.</div>
+      <div class="card-progress">
+        <div class="progress-text">Checklist Progress: <span class="prog-count">0</span> / 13 items</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- STORE 4: Irmo SC -->
+    <div class="store-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="store-num">STORE #4440 · ZAHIR ISALI</div>
+          <div class="store-name">Irmo, SC Walmart</div>
+          <div class="store-addr">1180 Dutch Fork Road, Irmo, SC 29063</div>
+        </div>
+        <span class="urgency-badge urgent">🔴 APR 1 — URGENT</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Possession</div><div class="meta-value">April 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">Go-Live</div><div class="meta-value">July 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">State Code</div><div class="meta-value">SC Building Code</div></div>
+        <div class="meta-item"><div class="meta-label">Permit Type</div><div class="meta-value">Commercial Building Permit</div></div>
+      </div>
+      <div class="card-ahj">
+        <div class="ahj-label">Authority Having Jurisdiction</div>
+        <div class="ahj-name">Lexington County Community Development (via CC&I Services for Irmo)</div>
+        <div class="ahj-portal">🌐 CC&I (Irmo building safety): <a href="https://cciservicesllc.com/irmo-permits" target="_blank">cciservicesllc.com/irmo-permits</a></div>
+        <div class="ahj-portal">🌐 County portal: <a href="https://www.lex-co.sc.gov/departments/community-development/building-permits" target="_blank">Lexington County BluePrince Portal</a></div>
+        <div class="ahj-contact">📞 (803) 785-8130 · 212 South Lake Dr., Lexington, SC 29072</div>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-group">
+          <div class="checklist-group-title">Documents Required for Submittal</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Commercial building permit application (BluePrince Portal or in-person)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Architectural drawings (floor plan, elevations, details)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Electrical plans / HVAC plans / plumbing plans (if applicable)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Estimated cost of construction</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Scope of work narrative</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Water and sewer availability certification</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Contractor Requirements — CRITICAL</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>🚨 If construction cost exceeds $5,000 — SC licensed General Contractor REQUIRED (mandatory)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>SC Contractor's Licensing Board license — GC or mechanical contractor</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Verify contractor license type matches scope of work</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Process Milestones</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Confirm whether Irmo city or Lexington County has jurisdiction (call CC&I at Irmo first)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Submit application via BluePrince portal or in-person</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Schedule inspections (1 business day notice required)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Final inspection + CO issued</label></div>
+        </div>
+      </div>
+      <div class="card-note"><strong>SC Rule:</strong> Any commercial project over $5,000 requires a SC-licensed GC or mechanical contractor — this will almost certainly apply to Techy's buildout. Confirm contractor license BEFORE engaging.</div>
+      <div class="card-progress">
+        <div class="progress-text">Checklist Progress: <span class="prog-count">0</span> / 13 items</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- STORE 5: Horn Lake MS -->
+    <div class="store-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="store-num">STORE #6964 · ZAHIR ISALI</div>
+          <div class="store-name">Horn Lake, MS Walmart</div>
+          <div class="store-addr">4150 Goodman Road, Horn Lake, MS 38637</div>
+        </div>
+        <span class="urgency-badge may">🟡 MAY 1 WAVE</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Possession</div><div class="meta-value">May 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">Go-Live</div><div class="meta-value">August 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">State Code</div><div class="meta-value">MS State + Horn Lake City Codes</div></div>
+        <div class="meta-item"><div class="meta-label">Permit Type</div><div class="meta-value">Commercial Building / Alteration</div></div>
+      </div>
+      <div class="card-ahj">
+        <div class="ahj-label">Authority Having Jurisdiction</div>
+        <div class="ahj-name">City of Horn Lake Planning & Development Department</div>
+        <div class="ahj-portal">🌐 Forms: <a href="https://www.hornlake.org/PlanningForms" target="_blank">hornlake.org/PlanningForms</a></div>
+        <div class="ahj-contact">📞 662-393-6705 · ✉️ plandept@hornlake.org · Inspections: 662-342-3549 · 3101 Goodman Road West</div>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-group">
+          <div class="checklist-group-title">Documents Required for Submittal</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Commercial building permit application (download from PlanningForms page)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Architectural floor plans (scaled, with dimensions)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Electrical permit application (separate form)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Mechanical / HVAC permit application (separate form, if applicable)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plumbing permit application (separate form, if applicable)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Estimated cost of construction</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Description of intended use</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Contractor Requirements</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>MS State licensed contractor (GC + all trade sub-contractors)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Horn Lake has its own planning commission — separate from DeSoto County</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Process Milestones</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Visit or call Planning Dept at 662-393-6705 to confirm current requirements</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Submit application in person at 3101 Goodman Road West, Horn Lake</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Schedule inspections by calling Inspections line 662-342-3549</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Final inspection → CO issued</label></div>
+        </div>
+      </div>
+      <div class="card-note"><strong>Horn Lake Note:</strong> Horn Lake is its own city with its own planning commission, separate from DeSoto County. Contact the city directly — do not use DeSoto County portal for this location.</div>
+      <div class="card-progress">
+        <div class="progress-text">Checklist Progress: <span class="prog-count">0</span> / 13 items</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- STORE 6: Murfreesboro TN -->
+    <div class="store-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="store-num">STORE #2757 · ZAHIR ISALI</div>
+          <div class="store-name">Murfreesboro, TN Walmart</div>
+          <div class="store-addr">2012 Memorial Blvd, Murfreesboro, TN 37129</div>
+        </div>
+        <span class="urgency-badge may">🟡 MAY 1 WAVE</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Possession</div><div class="meta-value">May 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">Go-Live</div><div class="meta-value">August 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">State Code</div><div class="meta-value">2018 IBC (City adopted)</div></div>
+        <div class="meta-item"><div class="meta-label">Permit Type</div><div class="meta-value">Commercial Building — Alteration/Renovation</div></div>
+      </div>
+      <div class="card-ahj">
+        <div class="ahj-label">Authority Having Jurisdiction</div>
+        <div class="ahj-name">City of Murfreesboro Building & Codes Department</div>
+        <div class="ahj-portal">🌐 Website: <a href="https://www.murfreesborotn.gov/2004/Commercial-Permits" target="_blank">murfreesborotn.gov/Commercial-Permits</a></div>
+        <div class="ahj-contact">📞 615-893-3750 · ✉️ planning@murfreesborotn.gov · 111 W. Vine St., 2nd Floor, Murfreesboro TN</div>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-group">
+          <div class="checklist-group-title">Documents Required for Submittal</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Commercial building permit application (submit to planning@murfreesborotn.gov or in-person 2nd floor City Hall)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Architectural drawings — all plans for tenant build-outs must show keyplan showing project location relative to entire floor</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>2 sets of plans required (per commercial permit rules)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plans stamped by TN Licensed Architect or Engineer if required by state law (copy of signed seal acceptable)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Estimated cost of construction (fees based on construction cost)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Copy of current State of TN Contractor's License</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Certificate of insurance naming City of Murfreesboro Building & Codes Dept as certificate holder</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Sub-Permits Required Separately</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Electrical sub-permit (City of Murfreesboro licensed electrician required)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plumbing sub-permit (if applicable)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Gas sub-permit (if applicable)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>HVAC/mechanical sub-permit (if applicable)</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Process Milestones</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Submit plans — 2-week review period; comments include Fire Rescue, MWRD, Middle TN Electric</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>No plan review fee (City is Plans Review exempt under TCA 68-120-101)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Sub-contractors must have: complete address, project name, permit number</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Final inspection → CO issued</label></div>
+        </div>
+      </div>
+      <div class="card-note"><strong>Murfreesboro Tip:</strong> No plan review fee — but electrical, plumbing, gas, and HVAC each need their own separate sub-permits. Budget time for multi-department review (Fire Rescue, MWRD, Middle Tennessee Electric all weigh in).</div>
+      <div class="card-progress">
+        <div class="progress-text">Checklist Progress: <span class="prog-count">0</span> / 15 items</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- STORE 7: Cordova TN -->
+    <div class="store-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="store-num">STORE #2322 · ZAHIR ISALI</div>
+          <div class="store-name">Cordova, TN Walmart</div>
+          <div class="store-addr">577 N Germantown Pkwy, Cordova, TN 38018</div>
+        </div>
+        <span class="urgency-badge aug">🟢 AUG 1 WAVE</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Possession</div><div class="meta-value">August 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">Go-Live</div><div class="meta-value">November 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">State Code</div><div class="meta-value">TN State + Shelby County Joint Codes</div></div>
+        <div class="meta-item"><div class="meta-label">Permit Type</div><div class="meta-value">Commercial Alteration — Interior Improvement</div></div>
+      </div>
+      <div class="card-ahj">
+        <div class="ahj-label">Authority Having Jurisdiction</div>
+        <div class="ahj-name">Memphis & Shelby County Office of Construction Code Enforcement</div>
+        <div class="ahj-portal">🌐 Portal: <a href="https://aca-prod.accela.com/shelbyco/" target="_blank">Accela Citizen Access (ACA) — aca-prod.accela.com/shelbyco</a></div>
+        <div class="ahj-portal">🌐 Also: <a href="https://www.develop901.com/construction-enforcement" target="_blank">develop901.com/construction-enforcement</a></div>
+        <div class="ahj-contact">📞 Licensing: (901) 222-8390 · Covers Memphis, Arlington, Germantown, Lakeland, Millington, unincorporated Shelby County</div>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-group">
+          <div class="checklist-group-title">Documents Required for Submittal</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>4 sets of construction documents (full plans)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Statement of special inspections (if required)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plan review fee (based on total project value including materials + labor)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plans signed and sealed by registered design professional (licensed in TN)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Building floor plans drawn to scale with: room types, doorways, corridors, exits, restrooms, building code analysis</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Type of construction, square footage, occupancy load, fire rating indicated</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Contractor Requirements — CRITICAL</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>State of TN contractor's license (current and valid)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Shelby County business license</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Local registration with Memphis/Shelby County Construction Code Enforcement office</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Authorized agent name registered with the office</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Process Milestones</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Register account on ACA portal (aca-prod.accela.com/shelbyco)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Upload plans electronically via ACA portal (speeds up review start)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Permit valid 180 days from issuance — work must commence within 180 days</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Asbestos check: if required, contact Shelby County Health Dept (901) 222-8221</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Final inspection → CO issued</label></div>
+        </div>
+      </div>
+      <div class="card-note"><strong>Cordova/Shelby Note:</strong> MPE (mechanical, plumbing, electrical) design drawings may or may not be required at submittal — determined case by case. Ask the office when submitting. Note this is an August 1 possession store — use this lead time to build a strong application.</div>
+      <div class="card-progress">
+        <div class="progress-text">Checklist Progress: <span class="prog-count">0</span> / 16 items</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- STORE 8: Dallas GA -->
+    <div class="store-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="store-num">STORE #3403 · UMESH CHAUHAN</div>
+          <div class="store-name">Dallas, GA Walmart</div>
+          <div class="store-addr">3615 Charles Hardy Pkwy, Dallas, GA 30157</div>
+        </div>
+        <span class="urgency-badge premium">⭐ PREMIUM BUILDOUT</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Possession</div><div class="meta-value">May 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">Go-Live</div><div class="meta-value">August 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">State Code</div><div class="meta-value">2024 GA State Minimum Standard Codes</div></div>
+        <div class="meta-item"><div class="meta-label">Permit Type</div><div class="meta-value">Commercial Building — Tenant Improvement</div></div>
+      </div>
+      <div class="card-ahj">
+        <div class="ahj-label">Authority Having Jurisdiction</div>
+        <div class="ahj-name">Paulding County Building & Permitting Division (+ City of Dallas)</div>
+        <div class="ahj-portal">🌐 County: <a href="https://www.paulding.gov/105/Building-Permitting-Division" target="_blank">paulding.gov — Building & Permitting</a></div>
+        <div class="ahj-portal">🌐 City: <a href="https://www.dallasga.gov/cd/page/building-permits-0" target="_blank">dallasga.gov — Building Permits</a></div>
+        <div class="ahj-contact">📞 County: 770-443-7571 (permits) / 770-505-1398 (inspections) · City: (770) 443-8110 ext. 1203 · commdevpermits@paulding.gov</div>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-group">
+          <div class="checklist-group-title">Documents Required for Submittal</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Commercial building permit application (City of Dallas or Paulding County — confirm jurisdiction)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Architectural drawings (floor plan, elevations, details) — must comply with 2024 GA State Minimum Standard Codes</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plans signed/sealed by GA-licensed architect or engineer (if required by scope)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Electrical plans / HVAC / plumbing (separate sub-permits required for each trade)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Estimated cost of construction</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Description of use (tech repair / electronics retail)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>If on State Highway: State DOT Permit first (DOT: 770-646-5522)</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Contractor Requirements</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>GA State licensed contractor (enforced by Paulding County per GA state law)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Contractor license type must match scope (GC for structural, mechanical for trades)</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Process Milestones</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Confirm jurisdiction: Walmart is within City of Dallas limits — call City (770) 443-8110 to confirm AHJ</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Post permit on job site before calling for inspections</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>4 required inspections: (1) prior to footing/slab pour (2) prior to framing cover (3) after insulation + penetrations sealed (4) final</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Paulding County Fire Marshall inspection (commercial: 770-222-1160)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Certificate of Occupancy fee ($50) payable to City of Dallas</label></div>
+        </div>
+      </div>
+      <div class="card-note"><strong>Premium Buildout:</strong> HQ builds this store — Umesh paid higher fee for premium spec. Confirm jurisdiction (City of Dallas vs. unincorporated Paulding County) before engaging any contractor, as it determines which AHJ and which portal to use.</div>
+      <div class="card-progress">
+        <div class="progress-text">Checklist Progress: <span class="prog-count">0</span> / 15 items</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- STORE 9: Kennesaw GA -->
+    <div class="store-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="store-num">STORE #3471 · UMESH CHAUHAN</div>
+          <div class="store-name">Kennesaw, GA Walmart</div>
+          <div class="store-addr">3105 Cobb Pkwy NW, Kennesaw, GA 30152</div>
+        </div>
+        <span class="urgency-badge premium">⭐ PREMIUM BUILDOUT</span>
+      </div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-label">Possession</div><div class="meta-value">May 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">Go-Live</div><div class="meta-value">August 1, 2026</div></div>
+        <div class="meta-item"><div class="meta-label">State Code</div><div class="meta-value">2024 GA State Minimum Standard Codes</div></div>
+        <div class="meta-item"><div class="meta-label">Permit Type</div><div class="meta-value">Commercial Building — Tenant Improvement</div></div>
+      </div>
+      <div class="card-ahj">
+        <div class="ahj-label">Authority Having Jurisdiction — ⚠️ SPECIAL DUAL SUBMISSION</div>
+        <div class="ahj-name">Cobb County Development & Inspections + Cobb County Fire Marshal's Office</div>
+        <div class="ahj-portal">🌐 Permits: <a href="https://www.cobbcounty.gov/community-development/building-development/commercial-permitting" target="_blank">cobbcounty.gov — Commercial Permitting</a></div>
+        <div class="ahj-portal">🌐 Fire Marshal: <a href="https://www.cobbfmo.org" target="_blank">cobbfmo.org (MobileEyes Portal)</a></div>
+        <div class="ahj-portal">🌐 Water System: <a href="mailto:CCWSPlanReview@cobbcounty.gov">CCWSPlanReview@cobbcounty.gov</a></div>
+        <div class="ahj-contact">📞 770-528-2071 (permits) / 770-528-2060 (residential/inspections) · CobbBldgApplication@cobbcounty.org</div>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-group">
+          <div class="checklist-group-title">Documents Required for Submittal</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Commercial Permit Application (Cobb County Development & Inspections)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Full set of construction plans (architectural, structural if applicable)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Plans signed/sealed by GA-licensed design professional</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Electrical / HVAC / plumbing plans (sub-permits required per trade)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Estimated cost of construction (fees based on project cost)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Find permit type checklist at: cobbcounty.org → Commercial Permitting → Commercial Permitting Checklists</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">⚠️ Kennesaw City Limits — DUAL SUBMISSION REQUIRED</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Submit to Cobb County Fire Marshal's office (MobileEyes portal at cobbfmo.org)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Submit to Cobb County Water System: email plans to CCWSPlanReview@cobbcounty.gov with Commercial Permit Application form</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Allow 5 business days for Water System initial review</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>All departments must sign off individually (Cobb routes to all depts automatically after intake)</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Contractor Requirements</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>GA State licensed contractor required</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Register with FMO Mobile Eyes Portal (cobbfmo.org) — required for fire review</label></div>
+        </div>
+        <div class="checklist-group">
+          <div class="checklist-group-title">Process Milestones</div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Submit to Cobb County Development + Fire Marshal + Water System simultaneously</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Receive confirmation email with application number from Cobb County</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>Schedule inspections via text: send "SCHEDULE" to 877-376-1455 (coordinate HVAC + plumbing same day)</label></div>
+          <div class="checklist-item" onclick="toggleCheck(this)"><input type="checkbox"><label>All inspections passed → CO issued</label></div>
+        </div>
+      </div>
+      <div class="card-note"><strong>Kennesaw Critical Rule:</strong> Because Kennesaw is within city limits of Cobb County, you MUST submit to BOTH the Cobb County Fire Marshal AND the Cobb County Water System in addition to the main Development office. Three parallel submissions required. Confirm reinspection fee payment by phone (770-528-2071 for commercial) — online portal temporarily down.</div>
+      <div class="card-progress">
+        <div class="progress-text">Checklist Progress: <span class="prog-count">0</span> / 16 items</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+  </div><!-- /store-grid -->
+</div><!-- /section-stores -->
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION 2: NATIONAL SEARCH METHOD
+══════════════════════════════════════════════════════════════ -->
+<div id="section-search" class="section">
+  <div class="section-header">
+    <div class="section-tag">National Search Framework</div>
+    <h2 class="section-title">How to Find AHJ Permit Requirements for Any US Location</h2>
+    <p class="section-desc">A repeatable, step-by-step method your entire launch team can use to find permit checklists for any Walmart store in the United States — regardless of state or jurisdiction.</p>
+  </div>
+
+  <div class="search-method-hero">
+    <h2>The <span>5-Step AHJ</span> Lookup Method</h2>
+    <p>Every Walmart location sits in a specific local jurisdiction — a city, county, or municipality — with its own permitting authority. Here is the exact sequence to find that authority and its requirements for any US address.</p>
+  </div>
+
+  <div class="step-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-title">Identify the Governing Jurisdiction</div>
+      <div class="step-desc">First, determine whether the address is in a city, town, or unincorporated county area. This determines which government issues permits.</div>
+      <div class="step-code">Google: "[Walmart Address] zoning jurisdiction"
+Or use: assessor.[county].gov
+Or: city-data.com → enter address
+Ask: Is this city limits or unincorporated county?</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Find the Building Department</div>
+      <div class="step-desc">Search for the building or inspections department of the governing jurisdiction. This is the AHJ for commercial permits.</div>
+      <div class="step-code">Google: "[City/County Name] [State] building permit commercial"
+Google: "[City/County] building inspections department"
+Look for: .gov domain URLs only
+Avoid: third-party permit services</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">Find the Permit Type & Checklist</div>
+      <div class="step-desc">Once on the building department's website, find the section for commercial permits — specifically "tenant improvement," "interior alteration," or "upfit."</div>
+      <div class="step-code">Look for menu items:
+→ "Commercial Permits"
+→ "Tenant Improvement"
+→ "Interior Alteration / Upfit"
+→ "Plan Review" → "Commercial"
+→ "Forms & Applications"
+Download any PDF checklist found.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-title">Identify the Online Permit Portal</div>
+      <div class="step-desc">Most jurisdictions use a third-party portal system. Identify which one, create an account, and note the permit submission process.</div>
+      <div class="step-code">Common portal systems used in the US:
+• SmartGov / SmartGovCommunity
+• GeoCivix (Forsyth County NC area)
+• Accela / ACA (aca-prod.accela.com)
+• MyGovernmentOnline (mgoconnect.org)
+• eTRAKiT / EnerGov
+• CSS / Tyler Technologies
+• OpenGov Permitting</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">05</div>
+      <div class="step-title">Note Contractor License Requirements</div>
+      <div class="step-desc">Every state has different contractor licensing rules. Commercial projects almost always require a state-licensed GC. Verify this before contractor engagement.</div>
+      <div class="step-code">Google: "[State] general contractor license commercial"
+Or: "[State] contractor licensing board"
+Key questions:
+• Does state require GC license for commercial?
+• Does the city/county require local registration?
+• Any project cost thresholds that trigger GC req?</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">BONUS</div>
+      <div class="step-title">Escalation Path When Stuck</div>
+      <div class="step-desc">If the website isn't clear or the checklist isn't available online, use this escalation method to get the information quickly.</div>
+      <div class="step-code">1. Call building dept main line
+   → "I'm a commercial tenant doing an interior
+      alteration in your jurisdiction — can you
+      tell me what I need to submit for a permit?"
+2. Ask for a pre-application meeting (free in most jurisdictions)
+3. Request they email you the submittal checklist
+4. If needed, hire a local permit expediter
+   → They know the process cold and charge ~$300–800</div>
+    </div>
+  </div>
+
+  <!-- QUERY BUILDER TOOL -->
+  <div class="query-builder">
+    <div class="qb-title">🔍 AHJ Search Query Builder</div>
+    <div class="qb-desc">Enter the store location details below to generate ready-to-use Google search queries and direct portal links for finding permit requirements.</div>
+    <div class="qb-row">
+      <div class="qb-field">
+        <label>City</label>
+        <input type="text" id="qb-city" placeholder="e.g., Kennesaw">
+      </div>
+      <div class="qb-field">
+        <label>State (2-letter)</label>
+        <input type="text" id="qb-state" placeholder="e.g., GA" maxlength="2">
+      </div>
+      <div class="qb-field">
+        <label>County</label>
+        <input type="text" id="qb-county" placeholder="e.g., Cobb County">
+      </div>
+      <div class="qb-field" style="max-width:160px">
+        <label>&nbsp;</label>
+        <button class="qb-btn" onclick="generateQueries()">Generate Queries</button>
+      </div>
+    </div>
+    <div class="query-output" id="query-output">
+      <div class="query-label">Generated Search Queries — Copy & Paste into Google</div>
+      <div class="query-string" id="query-string"></div>
+      <div class="query-label" style="margin-top:16px">Quick Search Links</div>
+      <div class="query-links" id="query-links"></div>
+    </div>
+  </div>
+
+  <!-- COMMON SEARCH TERMS ACROSS US STATES -->
+  <div class="query-builder">
+    <div class="qb-title">📖 Common Permit Terms by State Type</div>
+    <div class="qb-desc">Different states and regions use different terminology for the same type of permit. Use these terms when searching.</div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:16px; margin-top:16px;">
+      <div>
+        <div class="checklist-group-title" style="margin-bottom:8px">NC / SC</div>
+        <div style="font-size:12px; color:var(--grey-4); line-height:1.8">
+          "Tenant upfit"<br>"Interior completion"<br>"Alteration permit"<br>"Upfit or alteration"<br>"Commercial alteration"
+        </div>
+      </div>
+      <div>
+        <div class="checklist-group-title" style="margin-bottom:8px">TN / MS</div>
+        <div style="font-size:12px; color:var(--grey-4); line-height:1.8">
+          "Commercial renovation"<br>"Tenant build-out"<br>"Interior alteration"<br>"Building alteration"<br>"Commercial upfit"
+        </div>
+      </div>
+      <div>
+        <div class="checklist-group-title" style="margin-bottom:8px">GA / AL</div>
+        <div style="font-size:12px; color:var(--grey-4); line-height:1.8">
+          "Tenant improvement"<br>"Commercial alteration"<br>"Interior remodel"<br>"New tenant / move-in"<br>"Vacant tenant"
+        </div>
+      </div>
+      <div>
+        <div class="checklist-group-title" style="margin-bottom:8px">TX / FL / CA</div>
+        <div style="font-size:12px; color:var(--grey-4); line-height:1.8">
+          "Tenant improvement (TI)"<br>"Commercial TI permit"<br>"Interior build-out"<br>"Fit-out permit"<br>"Commercial remodel"
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /section-search -->
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION 3: AHJ DIRECTORY
+══════════════════════════════════════════════════════════════ -->
+<div id="section-directory" class="section">
+  <div class="section-header">
+    <div class="section-tag">AHJ Quick Reference</div>
+    <h2 class="section-title">All 9 Store Locations — AHJ Directory</h2>
+    <p class="section-desc">One-stop reference card for all 9 AHJ contacts. Save or print this page for field use.</p>
+  </div>
+  <div class="ahj-directory-grid">
+    <div class="ahj-dir-card">
+      <div class="ahj-dir-state">NC · Store #1287</div>
+      <div class="ahj-dir-name">Burlington — City Inspections Dept</div>
+      <div class="ahj-dir-link">🌐 <a href="https://ci-burlington-nc.smartgovcommunity.com" target="_blank">BurlingtonSmart Portal</a></div>
+      <div class="ahj-dir-phone">📞 (336) 222-5110</div>
+      <div class="ahj-dir-permit">Portal: SmartGov · Permit Type: Commercial Alteration/Upfit</div>
+    </div>
+    <div class="ahj-dir-card">
+      <div class="ahj-dir-state">NC · Store #1849</div>
+      <div class="ahj-dir-name">Winston-Salem — City Inspections</div>
+      <div class="ahj-dir-link">🌐 <a href="https://winston-salem.geocivix.com" target="_blank">GeoCivix Portal</a></div>
+      <div class="ahj-dir-phone">📞 336-727-8000 (City Link)</div>
+      <div class="ahj-dir-permit">Portal: GeoCivix · GC must have WS Contractor ID# · Walk-in: Mon/Wed/Fri 9AM–2PM</div>
+    </div>
+    <div class="ahj-dir-card">
+      <div class="ahj-dir-state">NC · Store #5118</div>
+      <div class="ahj-dir-name">Raleigh — Planning & Development</div>
+      <div class="ahj-dir-link">🌐 <a href="https://raleighnc.gov/permits-non-residential" target="_blank">raleighnc.gov Permit Portal</a></div>
+      <div class="ahj-dir-phone">📞 919-996-2500 · commercialbuilding@raleighnc.gov</div>
+      <div class="ahj-dir-permit">Portal: Permit & Development Portal · Type: Interior Completion/Alteration · Ask about Pony Express pilot</div>
+    </div>
+    <div class="ahj-dir-card">
+      <div class="ahj-dir-state">SC · Store #4440</div>
+      <div class="ahj-dir-name">Irmo/Lexington County — CC&I + BluePrince</div>
+      <div class="ahj-dir-link">🌐 <a href="https://cciservicesllc.com/irmo-permits" target="_blank">CC&I (Irmo)</a> · <a href="https://www.lex-co.sc.gov/departments/community-development/building-permits" target="_blank">Lexington BluePrince</a></div>
+      <div class="ahj-dir-phone">📞 (803) 785-8130</div>
+      <div class="ahj-dir-permit">⚠️ SC-licensed GC required if project > $5,000 · Confirm Irmo vs. Lexington County jurisdiction first</div>
+    </div>
+    <div class="ahj-dir-card">
+      <div class="ahj-dir-state">MS · Store #6964</div>
+      <div class="ahj-dir-name">Horn Lake — City Planning Dept</div>
+      <div class="ahj-dir-link">🌐 <a href="https://www.hornlake.org/PlanningForms" target="_blank">hornlake.org/PlanningForms</a></div>
+      <div class="ahj-dir-phone">📞 662-393-6705 · plandept@hornlake.org · Inspections: 662-342-3549</div>
+      <div class="ahj-dir-permit">Separate city from DeSoto County · Forms download from city website · In-person at 3101 Goodman Road West</div>
+    </div>
+    <div class="ahj-dir-card">
+      <div class="ahj-dir-state">TN · Store #2757</div>
+      <div class="ahj-dir-name">Murfreesboro — Building & Codes Dept</div>
+      <div class="ahj-dir-link">🌐 <a href="https://www.murfreesborotn.gov/2004/Commercial-Permits" target="_blank">murfreesborotn.gov/Commercial-Permits</a></div>
+      <div class="ahj-dir-phone">📞 615-893-3750 · planning@murfreesborotn.gov</div>
+      <div class="ahj-dir-permit">No plan review fee · 2018 IBC · Sub-permits required for each trade · 2-week review</div>
+    </div>
+    <div class="ahj-dir-card">
+      <div class="ahj-dir-state">TN · Store #2322</div>
+      <div class="ahj-dir-name">Cordova (Shelby County) — Construction Code Enforcement</div>
+      <div class="ahj-dir-link">🌐 <a href="https://aca-prod.accela.com/shelbyco/" target="_blank">Accela ACA Portal</a> · <a href="https://www.develop901.com/construction-enforcement" target="_blank">develop901.com</a></div>
+      <div class="ahj-dir-phone">📞 Licensing: (901) 222-8390</div>
+      <div class="ahj-dir-permit">4 sets of construction docs required · TN state + Shelby County business license + local registration all needed</div>
+    </div>
+    <div class="ahj-dir-card">
+      <div class="ahj-dir-state">GA · Store #3403</div>
+      <div class="ahj-dir-name">Dallas, GA — City + Paulding County</div>
+      <div class="ahj-dir-link">🌐 <a href="https://www.paulding.gov/105/Building-Permitting-Division" target="_blank">paulding.gov</a> · <a href="https://www.dallasga.gov/cd/page/building-permits-0" target="_blank">dallasga.gov</a></div>
+      <div class="ahj-dir-phone">📞 County: 770-443-7571 · City: (770) 443-8110 ext. 1203</div>
+      <div class="ahj-dir-permit">2024 GA State Codes · Confirm city vs. county jurisdiction · 4 inspection milestones · $50 CO fee</div>
+    </div>
+    <div class="ahj-dir-card">
+      <div class="ahj-dir-state">GA · Store #3471</div>
+      <div class="ahj-dir-name">Kennesaw — Cobb County (Triple Submit)</div>
+      <div class="ahj-dir-link">🌐 <a href="https://www.cobbcounty.gov/community-development/building-development/commercial-permitting" target="_blank">Cobb Dev & Inspections</a> · <a href="https://www.cobbfmo.org" target="_blank">Fire Marshal</a></div>
+      <div class="ahj-dir-phone">📞 770-528-2071 · CobbBldgApplication@cobbcounty.org</div>
+      <div class="ahj-dir-permit">⚠️ TRIPLE SUBMIT: Development + Fire Marshal + Water System · Inspections text: "SCHEDULE" to 877-376-1455</div>
+    </div>
+  </div>
+</div><!-- /section-directory -->
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     SECTION 4: PRO TIPS
+══════════════════════════════════════════════════════════════ -->
+<div id="section-tips" class="section">
+  <div class="section-header">
+    <div class="section-tag">Launch Team Guidance</div>
+    <h2 class="section-title">Pro Tips for Permit Success</h2>
+    <p class="section-desc">Lessons learned from researching all 9 jurisdictions — apply these to every future launch location.</p>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🏛️</div>
+      <div class="tip-title">Always Confirm the Jurisdiction First</div>
+      <div class="tip-text">Before applying anywhere, confirm whether the Walmart address falls within city limits or unincorporated county. This determines the AHJ entirely. Kennesaw (Cobb County city = triple submit) vs. Dallas GA (confirm city vs. county) are perfect examples of why this matters.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⚖️</div>
+      <div class="tip-title">Verify Contractor License Before Signing</div>
+      <div class="tip-text">Every state requires different contractor licensing for commercial projects. SC requires a licensed GC for any project over $5,000. TN requires state license + local registration. Never engage a contractor without first confirming their license type matches the jurisdiction's requirements.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📋</div>
+      <div class="tip-title">Request the Submittal Checklist by Phone</div>
+      <div class="tip-text">Not all jurisdictions post their checklists online. When in doubt, call the building department main line and ask: "Can you email me the commercial tenant improvement submittal checklist?" This one call saves days of searching and guessing.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔥</div>
+      <div class="tip-title">Fire Department Submissions Are Often Separate</div>
+      <div class="tip-text">Kennesaw, Winston-Salem, Murfreesboro — all require separate fire plan submissions to the Fire Marshal's office, independent of the building permit. Never assume the main building permit covers fire. Check every jurisdiction individually.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🔌</div>
+      <div class="tip-title">Trades Need Separate Sub-Permits</div>
+      <div class="tip-text">Electrical, plumbing, HVAC, and gas work each require their own sub-permits in most jurisdictions (Murfreesboro and Shelby County confirmed this). Your GC or sub-contractors are typically responsible for pulling their own trade permits — but verify who does what before work begins.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⏱️</div>
+      <div class="tip-title">Build Permit Timeline Into Your Launch Schedule</div>
+      <div class="tip-text">Plan review takes 2 weeks in most jurisdictions (Murfreesboro, Raleigh, Burlington). Shelby County/Memphis requires 4 sets of documents — that takes time to prepare. Start the permit process on Day 1 of possession, not after construction is designed. Your 90-day FDD clock doesn't stop for permit delays.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💰</div>
+      <div class="tip-title">Budget for Permit Expediting Services</div>
+      <div class="tip-text">For remote launches where you don't have a local person to walk documents in, a local permit expediter costs $300–800 and knows exactly how to submit correctly on the first try. Consider this standard operating cost for any store launch 5+ hours from HQ.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📝</div>
+      <div class="tip-title">Benchmark Review ≠ AHJ Permit — Both Required</div>
+      <div class="tip-text">The Walmart 4th Wall review by Benchmark Group (Norma Olvera) only covers Walmart's internal compliance. The AHJ building permit is a completely separate government requirement. You need both in hand before construction can start. Neither approves the other.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🗂️</div>
+      <div class="tip-title">Create a Permit Folder per Store in Monday.com</div>
+      <div class="tip-text">For each store, create a dedicated subfolder in Monday.com (or Google Drive) to store: permit application, submitted drawings, permit receipt, inspection schedule, CO document. This makes handoffs between team members seamless and creates an audit trail for FDD compliance.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<footer>
+  <div class="footer-text">Techy | Powered by NerdsToGo — Rise Above Solutions · AHJ Permit Research 2026</div>
+  <div class="footer-note">⚠️ Always verify requirements directly with the AHJ before submitting — codes and portals change without notice.</div>
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('section-' + id).classList.add('active');
+    const tabs = document.querySelectorAll('.nav-tab');
+    const map = { stores: 0, search: 1, directory: 2, tips: 3 };
+    tabs[map[id]].classList.add('active');
+  }
+
+  function toggleCheck(item) {
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    item.classList.toggle('checked', cb.checked);
+    updateProgress(item.closest('.store-card'));
+  }
+
+  function updateProgress(card) {
+    if (!card) return;
+    const total = card.querySelectorAll('.checklist-item').length;
+    const done = card.querySelectorAll('.checklist-item.checked').length;
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    const bar = card.querySelector('.progress-bar');
+    const countEl = card.querySelector('.prog-count');
+    const textEl = card.querySelector('.progress-text');
+    if (bar) bar.style.width = pct + '%';
+    if (countEl) countEl.textContent = done;
+    if (textEl) textEl.textContent = `Checklist Progress: ${done} / ${total} items`;
+  }
+
+  function generateQueries() {
+    const city = document.getElementById('qb-city').value.trim();
+    const state = document.getElementById('qb-state').value.trim().toUpperCase();
+    const county = document.getElementById('qb-county').value.trim();
+    if (!city && !state) { alert('Please enter at least a city and state.'); return; }
+
+    const loc = county ? `${county} ${state}` : `${city} ${state}`;
+    const cityLoc = city ? `${city} ${state}` : loc;
+
+    const queries = [
+      `${cityLoc} commercial building permit tenant improvement`,
+      `${cityLoc} building inspections department commercial alteration checklist`,
+      `${loc} commercial permit submittal requirements`,
+      `${cityLoc} AHJ building permit interior tenant upfit`,
+      `site:*.gov "${city}" commercial permit`
+    ];
+
+    const queryStr = queries.join('\n\n');
+    document.getElementById('query-string').textContent = queryStr;
+
+    const encoded1 = encodeURIComponent(`${cityLoc} commercial building permit tenant improvement`);
+    const encoded2 = encodeURIComponent(`${loc} building department commercial permit checklist`);
+    const encoded3 = encodeURIComponent(`${cityLoc} AHJ permit interior alteration`);
+
+    const links = document.getElementById('query-links');
+    links.innerHTML = `
+      <a class="q-link" href="https://www.google.com/search?q=${encoded1}" target="_blank">🔍 Google Query 1</a>
+      <a class="q-link" href="https://www.google.com/search?q=${encoded2}" target="_blank">🔍 Google Query 2</a>
+      <a class="q-link" href="https://www.google.com/search?q=${encoded3}" target="_blank">🔍 Google Query 3</a>
+    `;
+
+    document.getElementById('query-output').classList.add('visible');
+  }
+
+  // Initialize all progress bars
+  document.querySelectorAll('.store-card').forEach(card => updateProgress(card));
+</script>
+</body>
+</html>
